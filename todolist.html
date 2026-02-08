@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Todo</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+
+<body>
+
+  <h1>MINI TODO LIST</h1>
+  <input id="taskInput" placeholder="New task">
+  <button onclick="addTask()">Add</button>
+
+  <br><br>
+
+  <button onclick="filter='all'; show()">All</button>
+  <button onclick="filter='pending'; show()">Pending</button>
+  <button onclick="filter='done'; show()">Completed</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    var tasks = [];
+    var filter = "all";
+
+    function addTask() {
+      var text = taskInput.value;
+      if (text === "") return;
+
+      tasks.push({ text: text, done: false });
+      taskInput.value = "";
+      show();
+    }
+
+    function show() {
+      list.innerHTML = "";
+
+      for (var i = 0; i < tasks.length; i++) {
+        if (filter === "pending" && tasks[i].done) continue;
+        if (filter === "done" && !tasks[i].done) continue;
+
+        var li = document.createElement("li");
+        li.innerText = tasks[i].text;
+        if (tasks[i].done) li.className = "done";
+
+        li.onclick = function(index) {
+          return function () {
+            tasks[index].done = !tasks[index].done;
+            show();
+          };
+        }(i);
+
+        list.appendChild(li);
+      }
+    }
+  </script>
+
+</body>
+</html>
